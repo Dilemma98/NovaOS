@@ -1,0 +1,33 @@
+.novaos {
+  height: 100dvh;
+  overflow: hidden;
+  background: #17151b;
+  color: #f5f2f8;
+  font-family: Arial, sans-serif;
+}
+
+.app-content {
+  padding-top: 0px;
+}
+
+.app-status {
+  position: fixed;
+  top: 10px;
+  right: 15px;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.mode-content {
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  margin-left: 75px;
+  padding: 25px 30px 20px 14px;
+  overflow: hidden;
+}
+
+.mode-content h2 {
+  font-size: 32px;
+  font-weight: 500;
+}

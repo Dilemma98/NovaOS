@@ -1,0 +1,508 @@
+
+.home-top-widgets {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.55fr) 300px;
+  gap: 24px;
+  align-items: start;
+}
+
+.home-left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  align-self: start;
+}
+
+.home-left-column > * {
+  width: 100%;
+  min-width: 0;
+}
+
+.home-status-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+
+/* Favorite app shortcuts */
+.home-widget-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 110px);
+  gap: 20px;
+  align-items: start;
+  margin-top: 32px;
+}
+
+/* Home app widgets */
+.home-widget-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 14px;
+  margin-top: 32px;
+  align-items: stretch;
+}
+
+/* Widget card */
+.home-widget-grid .app-icon-wrapper {
+  max-width: none;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid rgba(210, 180, 240, 0.13);
+  border-radius: 18px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(65, 51, 78, 0.72),
+      rgba(35, 30, 43, 0.95)
+    );
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+/* Horizontal icon and app name */
+.home-widget-grid .app-icon-card {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+}
+
+/* Smaller icon surface */
+.home-widget-grid .app-icon-surface {
+  flex: 0 0 48px;
+  width: 48px;
+  aspect-ratio: 1;
+  border-radius: 13px;
+}
+
+/* App name */
+.home-widget-grid .app-icon-name {
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Hover effect */
+@media (hover: hover) {
+  .home-widget-grid .app-icon-wrapper:hover {
+    transform: translateY(-3px);
+    border-color: rgba(210, 175, 250, 0.35);
+  }
+}
+
+/* Widget editor backdrop */
+.widget-editor-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(10, 8, 14, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Widget editor panel */
+.widget-editor {
+  width: 100%;
+  max-width: 420px;
+  padding: 26px;
+  border: 1px solid rgba(210, 180, 240, 0.18);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #30283b, #1e1a25);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+  color: #f5f0fa;
+  animation: widgetEditorAppear 180ms ease-out;
+}
+
+@keyframes widgetEditorAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Editor header */
+.widget-editor-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.widget-editor-eyebrow {
+  color: #bba2d2;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.widget-editor-header h2 {
+  margin: 7px 0 0;
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.widget-editor-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: #ddd2e8;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* Editor sections */
+.widget-editor-section {
+  margin-bottom: 25px;
+}
+
+.widget-editor-section h3 {
+  margin: 0 0 13px;
+  color: #d7c9e2;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Size options */
+.widget-size-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.widget-size-options button {
+  padding: 13px 8px;
+  border: 1px solid rgba(210, 180, 240, 0.14);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #d7c9e2;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.widget-size-options button.selected {
+  border-color: #b995d8;
+  background: rgba(155, 112, 190, 0.22);
+  color: #f0ddff;
+}
+
+/* Color options */
+.widget-color-options {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 10px;
+}
+
+.widget-color-choice {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.widget-color-choice.selected {
+  border-color: #fff;
+  transform: scale(1.13);
+  box-shadow: 0 0 0 3px rgba(185, 149, 216, 0.25);
+}
+
+.widget-color-label {
+  margin: 12px 0 0;
+  color: #bba2d2;
+  font-size: 12px;
+}
+
+/* Save button */
+.widget-editor-save {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid rgba(220, 190, 250, 0.25);
+  border-radius: 13px;
+  background: linear-gradient(135deg, #805da0, #62427e);
+  color: white;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 160ms ease, transform 160ms ease;
+}
+
+.widget-editor-save:active {
+  transform: scale(0.98);
+  filter: brightness(0.9);
+}
+
+/* Glassmorphism widget editor */
+.widget-editor {
+  background: linear-gradient(
+    145deg,
+    rgba(65, 53, 78, 0.82),
+    rgba(30, 26, 37, 0.78)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+}
+
+
+/* More visible colors in widget editor */
+.widget-color-choice.widget-color-purple {
+  background: #9870bd;
+}
+
+.widget-color-choice.widget-color-blue {
+  background: #6198bd;
+}
+
+.widget-color-choice.widget-color-pink {
+  background: #c47b9e;
+}
+
+.widget-color-choice.widget-color-orange {
+  background: #d18c60;
+}
+
+.widget-color-choice.widget-color-yellow {
+  background: #c5a64e;
+}
+
+.widget-color-choice.widget-color-red {
+  background: #c66d76;
+}
+
+.widget-color-choice.widget-color-cyan {
+  background: #65aaaa;
+}
+
+.widget-color-choice.widget-color-neutral {
+  background: #91889d;
+}
+
+.widget-color-choice.widget-color-green {
+  background: #6aa86f;
+}
+
+.widget-color-choice.widget-color-emerald {
+  background: #4fae8a;
+}
+
+.widget-color-choice.widget-color-lime {
+  background: #9bb84f;
+}
+
+.widget-color-choice.widget-color-teal {
+  background: #4f9f9a;
+}
+
+.widget-color-choice.widget-color-sky {
+  background: #6fb0d8;
+}
+
+.widget-color-choice.widget-color-indigo {
+  background: #7578c4;
+}
+
+.widget-color-choice.widget-color-violet {
+  background: #8f72c9;
+}
+
+.widget-color-choice.widget-color-fuchsia {
+  background: #be6bb8;
+}
+
+.widget-color-choice.widget-color-rose {
+  background: #c9708a;
+}
+
+.widget-color-choice.widget-color-amber {
+  background: #cc9a45;
+}
+
+.widget-color-choice.widget-color-brown {
+  background: #94735a;
+}
+
+.widget-color-choice.widget-color-slate {
+  background: #7a8799;
+}
+
+/* Home screen widget grid */
+.home-grid-container {
+  width: 100%;
+  min-width: 0;
+  position: relative;
+}
+
+.home-grid-container .react-grid-item {
+  min-width: 0;
+}
+
+.home-grid-container .react-grid-item > * {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+
+
+.home-grid-item {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.widget-drag-handle {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  z-index: 50;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 30px;
+  height: 30px;
+
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.widget-drag-handle:active {
+  cursor: grabbing;
+}
+
+.home-grid-container .react-grid-item {
+  overflow: visible;
+}
+
+.home-grid-container .react-grid-item.react-draggable-dragging {
+  z-index: 50;
+  opacity: 0.85;
+}
+
+.home-grid-container .react-grid-item > .weather {
+  height: fit-content;
+  align-self: start;
+}
+
+.home-mode {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-grid-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+.home-grid-container .react-grid-placeholder {
+  background: transparent !important;
+  border: none !important;
+  opacity: 0 !important;
+}
+
+.home-mode-camera-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  box-sizing: border-box;
+  background: rgba(15, 13, 18, 0.96);
+  animation: home-camera-enter 250ms ease;
+}
+
+.home-mode-camera-overlay-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.home-mode-camera-overlay-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #e2d7eb;
+}
+
+.home-mode-camera-overlay-header h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.home-mode-camera-overlay-header span {
+  color: #a99eaf;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.home-mode-camera-overlay .camera-viewer {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100vh - 140px);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+@keyframes home-camera-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+
+/* Responsive layout */
+@media (max-width: 600px) {
+  .widget-editor {
+    padding: 22px;
+  }
+
+  .widget-color-options {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

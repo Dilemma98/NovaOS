@@ -1,0 +1,63 @@
+
+.tablet-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  width: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+  padding-top: 3em;
+}
+
+/* Tablet heading */
+.tablet-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tablet-heading h1 {
+  margin: 0;
+  color: #f5f2f8;
+  font-size: 34px;
+  font-weight: 400;
+  letter-spacing: -1px;
+}
+
+.tablet-heading p {
+  margin: 9px 0 0;
+  color: #9c91a5;
+  font-size: 14px;
+}
+
+/* App library grid */
+.app-library {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  column-gap: 28px;
+  row-gap: 45px;
+  align-items: start;
+  width: 100%;
+
+  position: relative;
+
+  transition:
+    opacity 350ms ease,
+    filter 350ms ease,
+    transform 350ms ease;
+}
+
+/* App library launch transition */
+.app-library.launching {
+  opacity: 0;
+  filter: blur(12px);
+  transform: scale(0.94);
+  pointer-events: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .app-library {
+    transition-duration: 150ms;
+  }
+}

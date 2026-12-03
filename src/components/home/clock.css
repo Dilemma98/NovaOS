@@ -1,0 +1,44 @@
+.clock {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 180px;
+  padding: 26px 32px;
+  box-sizing: border-box;
+
+  border: 1px solid rgba(190, 160, 220, 0.16);
+  border-radius: 26px;
+
+  background: linear-gradient(145deg,
+      rgba(145, 101, 184, 0.16),
+      rgba(255, 255, 255, 0.035));
+
+  color: #f5f2f8;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.clock-time {
+  margin: 0;
+  color: #f5f2f8;
+  font-size: clamp(64px, 7vw, 88px);
+  font-weight: 300;
+  letter-spacing: -5px;
+  line-height: 1;
+  text-shadow: 0 0 30px rgba(160, 110, 210, 0.2);
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-date {
+  margin: 0;
+  color: #bcaec7;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-transform: capitalize;
+}

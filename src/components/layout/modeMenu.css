@@ -1,0 +1,83 @@
+
+.mode-menu {
+  position: fixed;
+  left: 0;
+  top: 1.2em;
+  bottom: 0;
+  width: 6em;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 1em 0;
+
+  background: transparent;
+  /* background: rgba(38, 32, 48, 0.72); */
+  border: none;
+  height: 30vh;
+}
+.mode-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 4em;
+  height: 4em;
+
+  border: 1px solid transparent;
+  border-radius: 17px;
+  background: transparent;
+  color: #a99caf;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mode-menu button svg {
+  width: 25px;
+  height: 25px;
+  stroke-width: 1.8;
+}
+
+.mode-menu button:hover {
+  background: rgba(145, 101, 184, 0.12);
+  color: #f5f2f8;
+}
+
+.mode-menu button.active {
+  background: rgba(145, 101, 184, 0.22);
+  color: #c9a5e8;
+  border-color: rgba(145, 101, 184, 0.35);
+  box-shadow: none;
+}
+.settings-button {
+  position: fixed;
+  left: 0;
+  bottom: 1.5em;
+  width: 6em;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 3em;
+  background: transparent;
+  border: none;
+  color: #a99caf;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.settings-button svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.8;
+}
+
+.settings-button:hover {
+  color: #f5f2f8;
+}
+

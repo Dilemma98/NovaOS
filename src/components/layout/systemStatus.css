@@ -1,0 +1,25 @@
+
+.system-status {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+
+  padding: 8px 12px;
+  margin-bottom: 10px;
+
+  border: 1px solid rgba(190, 160, 220, 0.13);
+  border-radius: 16px;
+
+  background: rgba(38, 32, 48, 0.72);
+  color: #c9bdd6;
+
+  font-size: 12px;
+  position: relative;
+}
+
+.system-status-divider {
+  width: 1px;
+  height: 20px;
+  background: rgba(190, 160, 220, 0.2);
+}

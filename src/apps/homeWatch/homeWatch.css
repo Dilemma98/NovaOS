@@ -1,0 +1,466 @@
+
+.home-watch {
+  width: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: 58px 48px;
+  color: #f5f2f8;
+  animation: home-watch-enter 350ms ease;
+}
+
+.home-watch-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 52px;
+}
+
+.home-watch-eyebrow {
+  color: #a99ab5;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.home-watch-header h1 {
+  margin: 10px 0 8px;
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: -1px;
+}
+
+.home-watch-header p,
+.home-watch-section-title p {
+  margin: 0;
+  color: #a99eaf;
+  font-size: 14px;
+}
+
+.home-watch-settings {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 15px;
+  background: #25212b;
+  color: #e8dfef;
+  cursor: pointer;
+}
+
+.home-watch-overview {
+  width: 100%;
+}
+
+.home-watch-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.home-watch-section-title h2 {
+  margin: 0 0 7px;
+  font-size: 21px;
+  font-weight: 400;
+}
+
+.home-watch-camera-count {
+  color: #b7a8c3;
+  font-size: 13px;
+}
+
+.home-watch-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 310px;
+  padding: 32px;
+  box-sizing: border-box;
+  border: 1px dashed rgba(190, 170, 210, 0.2);
+  border-radius: 22px;
+  background: rgba(37, 33, 43, 0.55);
+  text-align: center;
+}
+
+.home-watch-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 22px;
+  border-radius: 22px;
+  background: #30283a;
+  color: #c5a9df;
+}
+
+.home-watch-empty h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.home-watch-empty p {
+  max-width: 340px;
+  margin: 0 0 24px;
+  color: #a99eaf;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.home-watch-add-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 19px;
+  border: 0;
+  border-radius: 12px;
+  background: #a987c5;
+  color: #17131d;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.home-watch-add-button:hover {
+  background: #bd9bd9;
+  transform: translateY(-2px);
+}
+.home-watch-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+
+.home-watch-camera-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+
+.home-watch-camera-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 18px;
+  box-sizing: border-box;
+  border: 1px solid rgba(190, 170, 210, 0.12);
+  border-radius: 18px;
+  background: rgba(37, 33, 43, 0.75);
+}
+
+.home-watch-camera-card h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.home-watch-camera-card p {
+  margin: 0;
+  color: #a99eaf;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+
+.home-watch-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 520px;
+  margin-bottom: 28px;
+  padding: 26px;
+  border: 1px solid rgba(190, 170, 210, 0.15);
+  border-radius: 20px;
+  background: #25212b;
+}
+
+.home-watch-form h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.home-watch-form label {
+  color: #c8bdcf;
+  font-size: 13px;
+}
+
+.home-watch-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border: 1px solid rgba(190, 170, 210, 0.2);
+  border-radius: 11px;
+  outline: none;
+  background: #19161e;
+  color: #f5f2f8;
+  font: inherit;
+}
+
+.home-watch-form input:focus {
+  border-color: #a987c5;
+}
+
+.home-watch-form input::placeholder {
+  color: #756b7d;
+}
+
+.home-watch-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.home-watch-form-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #39313f;
+  color: #f5f2f8;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.home-watch-form-actions button:last-child {
+  background: #a987c5;
+  color: #17131d;
+  font-weight: 600;
+}
+
+.home-watch-form-actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 
+.home-watch-live-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 36px 48px;
+  box-sizing: border-box;
+  background: #17151b;
+  animation: home-watch-enter 250ms ease;
+}
+
+.home-watch-live-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.home-watch-live-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.home-watch-section-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.home-watch-live-overlay .camera-viewer {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+  border-radius: 20px;
+}
+
+.home-watch-live-overlay .camera-viewer img {
+  object-fit: contain;
+} */
+
+@media (max-width: 700px) {
+  .home-watch-live-overlay {
+    padding: 24px 18px;
+    gap: 18px;
+  }
+
+  .home-watch-live-header h2 {
+    font-size: 23px;
+  }
+}
+
+
+/* .home-watch-live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #62d995;
+  font-weight: 600;
+}
+.home-watch-live-indicator.offline {
+  color: #f08080;
+}
+
+.home-watch-live-indicator.offline .home-watch-live-dot {
+  background: #f08080;
+  box-shadow: 0 0 8px rgba(240, 128, 128, 0.65);
+  animation: none;
+} */
+
+.home-watch-camera-info {
+  min-width: 0;
+}
+
+.home-watch-camera-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-watch-camera-name h3 {
+  margin: 0;
+}
+
+.home-watch-camera-name button,
+.home-watch-rename button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px;
+  border: 1px solid rgba(190, 170, 210, 0.15);
+  border-radius: 8px;
+  background: rgba(190, 170, 210, 0.08);
+  color: #c8bdcf;
+  cursor: pointer;
+}
+
+.home-watch-camera-name button:hover,
+.home-watch-rename button:hover {
+  background: rgba(190, 170, 210, 0.18);
+  color: #fff;
+}
+
+.home-watch-rename {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.home-watch-rename input {
+  min-width: 0;
+  max-width: 220px;
+  padding: 8px 10px;
+  border: 1px solid rgba(190, 170, 210, 0.25);
+  border-radius: 8px;
+  outline: none;
+  background: #100e14;
+  color: #fff;
+  font: inherit;
+}
+
+.home-watch-rename input:focus {
+  border-color: #b99ad6;
+}
+
+.home-watch-rename button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.home-watch-live-dot {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #62d995;
+  box-shadow: 0 0 8px rgba(98, 217, 149, 0.65);
+  animation: home-watch-live-pulse 1.6s ease-in-out infinite;
+}
+
+.home-watch-widget-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 1px solid rgba(190, 170, 210, 0.2);
+  border-radius: 10px;
+  background: rgba(190, 170, 210, 0.08);
+  color: #a99eaf;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.home-watch-widget-toggle:hover {
+  background: rgba(190, 170, 210, 0.16);
+  color: #e2d7eb;
+}
+
+.home-watch-widget-toggle.active {
+  background: rgba(160, 120, 210, 0.2);
+  border-color: rgba(190, 150, 230, 0.5);
+  color: #d7b5ff;
+}
+
+@keyframes home-watch-live-pulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 8px rgba(98, 217, 149, 0.65);
+  }
+
+  50% {
+    opacity: 0.4;
+    box-shadow: 0 0 16px rgba(98, 217, 149, 0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-watch-live-dot {
+    animation: none;
+  }
+}
+
+
+
+@keyframes home-watch-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 700px) {
+  .home-watch {
+    padding: 28px 20px;
+  }
+
+  .home-watch-header {
+    margin-bottom: 36px;
+  }
+
+  .home-watch-header h1 {
+    font-size: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-watch {
+    animation: none;
+  }
+}

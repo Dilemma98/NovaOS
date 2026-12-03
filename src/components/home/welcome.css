@@ -1,0 +1,30 @@
+
+.welcome {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: -1em;
+}
+
+.welcome-eyebrow {
+  margin: 0;
+  color: #a77bd0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.welcome h2 {
+  margin: 0;
+  color: #f5f2f8;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 400;
+  letter-spacing: -1px;
+}
+
+.welcome-description {
+  margin: 0;
+  color: #a99caf;
+  font-size: 16px;
+  line-height: 1.5;
+}

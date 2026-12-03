@@ -1,0 +1,405 @@
+
+.wifi-status-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 24px;
+  padding: 0;
+
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.wifi-status-trigger svg {
+  display: block;
+  color: #b99ae8;
+  flex-shrink: 0;
+}
+
+.wifi-status-trigger:hover {
+  color: #ffffff;
+}
+
+/* Overlay */
+
+.wifi-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+}
+
+/* Wi-Fi panel */
+
+.wifi-panel {
+  position: fixed;
+  top: 90px;
+  right: 20px;
+  z-index: 100;
+
+  width: 340px;
+  max-width: calc(100vw - 40px);
+  max-height: calc(100dvh - 110px);
+
+  box-sizing: border-box;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 20px;
+
+  border: 1px solid rgba(190, 160, 220, 0.2);
+  border-radius: 20px;
+
+  background: #211c29;
+  color: #e8deef;
+
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Header */
+
+.wifi-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.wifi-panel-header > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.wifi-panel-header > div svg {
+  color: #b99ae8;
+}
+
+.wifi-panel-header button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+  color: #c9bdd6;
+  cursor: pointer;
+}
+
+.wifi-panel-header button:hover {
+  background: rgba(190, 160, 220, 0.12);
+}
+
+/* Scan button */
+
+.wifi-scan-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  width: 100%;
+  margin: 18px 0;
+  padding: 11px;
+
+  border: 1px solid rgba(190, 160, 220, 0.2);
+  border-radius: 12px;
+
+  background: rgba(190, 160, 220, 0.1);
+  color: #d8c5f2;
+  font: inherit;
+  cursor: pointer;
+}
+
+.wifi-scan-button:hover:not(:disabled) {
+  background: rgba(190, 160, 220, 0.18);
+}
+
+.wifi-scan-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.wifi-spinning {
+  animation: wifi-spin 1s linear infinite;
+}
+
+@keyframes wifi-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Network list */
+
+.wifi-network-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  overflow-y: auto;
+  min-height: 0;
+  flex: 1;
+
+  padding: 2px 4px 2px 0;
+  overscroll-behavior: contain;
+}
+
+/* Individual network */
+
+.wifi-network-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 58px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+
+  border: 1px solid transparent;
+  border-radius: 12px;
+  border-bottom: none;
+
+  background: rgba(255, 255, 255, 0.025);
+  color: #e8deef;
+
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.wifi-network-item:hover {
+  background: rgba(190, 160, 220, 0.1);
+  border-color: rgba(190, 160, 220, 0.15);
+}
+
+.wifi-network-item > svg:first-child {
+  display: block;
+  flex-shrink: 0;
+  color: #a99caf;
+}
+
+/* Network name and status */
+
+.wifi-network-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.wifi-network-info span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.wifi-network-info small {
+  font-size: 11px;
+  color: #a99caf;
+}
+
+/* Connected network */
+
+.wifi-network-connected {
+  background: rgba(185, 154, 232, 0.12);
+  border-color: rgba(185, 154, 232, 0.25);
+}
+
+.wifi-network-connected > svg:first-child {
+  color: #b99ae8;
+}
+
+.wifi-connected-label {
+  color: #b99ae8 !important;
+  font-size: 11px;
+}
+
+/* Security icon */
+
+.wifi-lock-icon {
+  color: #a99caf;
+  flex-shrink: 0;
+}
+
+/* Empty and error states */
+
+.wifi-error,
+.wifi-empty {
+  color: #c9bdd6;
+  font-size: 13px;
+  text-align: center;
+  padding: 12px;
+}
+
+/* Scrollbar */
+
+.wifi-network-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.wifi-network-list::-webkit-scrollbar-thumb {
+  background: rgba(190, 160, 220, 0.25);
+  border-radius: 10px;
+}
+
+.wifi-network-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+/* Password dialog overlay */
+.wifi-password-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.354);
+}
+
+/* Password dialog */
+.wifi-password-modal {
+  width: 100%;
+  max-width: 360px;
+  box-sizing: border-box;
+
+  padding: 22px;
+
+  border: 1px solid rgba(190, 160, 220, 0.2);
+  border-radius: 20px;
+
+  background: #211c29;
+  color: #e8deef;
+
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.wifi-password-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.wifi-password-header > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.wifi-password-header > div svg {
+  flex-shrink: 0;
+  color: #b99ae8;
+}
+
+.wifi-password-header > div span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wifi-password-header button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+  color: #c9bdd6;
+  cursor: pointer;
+}
+
+.wifi-password-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wifi-password-modal label {
+  font-size: 13px;
+  color: #c9bdd6;
+}
+
+.wifi-password-modal input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+
+  border: 1px solid rgba(190, 160, 220, 0.25);
+  border-radius: 10px;
+
+  outline: none;
+  background: rgba(255, 255, 255, 0.05);
+  color: #e8deef;
+  font: inherit;
+}
+
+.wifi-password-modal input:focus {
+  border-color: #b99ae8;
+}
+
+.wifi-password-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.wifi-password-actions button {
+  padding: 10px 16px;
+
+  border: 1px solid rgba(190, 160, 220, 0.2);
+  border-radius: 10px;
+
+  background: rgba(190, 160, 220, 0.1);
+  color: #d8c5f2;
+  font: inherit;
+  cursor: pointer;
+}
+
+.wifi-password-actions button:last-child {
+  background: #b99ae8;
+  color: #211c29;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.wifi-password-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.wifi-connection-message {
+  color: #b99ae8;
+  font-size: 13px;
+  text-align: center;
+  padding: 8px;
+}

@@ -1,0 +1,19 @@
+
+.battery-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.battery-status svg {
+  display: block;
+  color: #b99ae8;
+  flex-shrink: 0;
+}
+
+.battery-status-detail {
+  color: #a99caf;
+  font-size: 11px;
+}

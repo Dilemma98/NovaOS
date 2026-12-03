@@ -1,0 +1,201 @@
+.home-app-widget-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.home-app-widget-wrapper .widget-drag-handle {
+  top: 6px;
+  right: 6px;
+}
+/* Base widget */
+.home-app-widget {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+ align-items: center;
+justify-content: center;
+text-align: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 18px;
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 22px;
+
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+
+  backdrop-filter: blur(24px) saturate(115%);
+  -webkit-backdrop-filter: blur(24px) saturate(115%);
+
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.10),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.025);
+
+  transition: transform 180ms ease, filter 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Soft glass reflection */
+.home-app-widget::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.09),
+    rgba(255, 255, 255, 0.015) 55%,
+    transparent 85%
+  );
+  pointer-events: none;
+  opacity: 0.25;
+}
+
+/* Glossy top highlight */
+.home-app-widget::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 80%;
+  height: 1px;
+  opacity: 0.35;
+  background: rgba(255, 255, 255, 0.3);
+  pointer-events: none;
+  opacity: 0.25;
+}
+
+/* Widget interaction */
+.home-app-widget:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) {
+  .home-app-widget:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.12);
+  }
+}
+
+/* Widget icon */
+.home-widget-icon {
+  position: relative;
+  z-index: 1;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+}
+
+/* Widget name */
+.home-widget-name {
+  position: relative;
+  z-index: 1;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Widget sizes are controlled by React Grid Layout */
+.widget-small,
+.widget-medium,
+.widget-large {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+.widget-large .home-widget-name {
+  font-size: 18px;
+}
+
+
+/* Soft but more visible glass colors */
+.widget-color-purple {
+  background: rgba(135, 95, 170, 0.38);
+}
+
+.widget-color-blue {
+  background: rgba(80, 145, 185, 0.38);
+}
+
+.widget-color-pink {
+  background: rgba(185, 105, 150, 0.38);
+}
+
+.widget-color-orange {
+  background: rgba(195, 125, 80, 0.38);
+}
+
+.widget-color-yellow {
+  background: rgba(185, 150, 65, 0.38);
+}
+
+.widget-color-red {
+  background: rgba(180, 75, 90, 0.38);
+}
+
+.widget-color-cyan {
+  background: rgba(65, 150, 155, 0.38);
+}
+
+.widget-color-neutral {
+  background: rgba(125, 115, 145, 0.32);
+}
+.widget-color-green {
+  background: rgba(95, 155, 100, 0.38);
+}
+
+.widget-color-emerald {
+  background: rgba(60, 160, 125, 0.38);
+}
+
+.widget-color-lime {
+  background: rgba(140, 170, 60, 0.38);
+}
+
+.widget-color-teal {
+  background: rgba(60, 145, 140, 0.38);
+}
+
+.widget-color-sky {
+  background: rgba(90, 160, 205, 0.38);
+}
+
+.widget-color-indigo {
+  background: rgba(100, 105, 190, 0.38);
+}
+
+.widget-color-violet {
+  background: rgba(125, 95, 190, 0.38);
+}
+
+.widget-color-fuchsia {
+  background: rgba(175, 85, 170, 0.38);
+}
+
+.widget-color-rose {
+  background: rgba(190, 95, 125, 0.38);
+}
+
+.widget-color-amber {
+  background: rgba(195, 140, 50, 0.38);
+}
+
+.widget-color-brown {
+  background: rgba(140, 100, 75, 0.38);
+}
+
+.widget-color-slate {
+  background: rgba(110, 125, 145, 0.36);
+}
+
