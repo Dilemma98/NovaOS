@@ -21,8 +21,58 @@ import java.util.List;
 
 import android.util.Log;
 
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.IntentFilter;
+import android.os.Build;
+
 @CapacitorPlugin(name = "AppLauncher")
 public class AppLauncherPlugin extends Plugin {
+
+        private BroadcastReceiver appChangeReceiver;
+
+    @Override
+    public void load() {
+        super.load();
+
+        appChangeReceiver = new BroadcastReceiver() {
+            @Override
+public void onReceive(Context context, Intent intent) {
+    Log.i("NOVAOS_APP_CHANGE", "Package event received: " + intent.getAction());
+
+    notifyListeners("installedAppsChanged", new JSObject());
+}
+        };
+
+        IntentFilter filter = new IntentFilter();
+        filter.addAction(Intent.ACTION_PACKAGE_ADDED);
+        filter.addAction(Intent.ACTION_PACKAGE_REMOVED);
+        filter.addAction(Intent.ACTION_PACKAGE_REPLACED);
+        filter.addDataScheme("package");
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            getContext().registerReceiver(
+                appChangeReceiver,
+                filter,
+                Context.RECEIVER_NOT_EXPORTED
+            );
+        } else {
+            getContext().registerReceiver(
+                appChangeReceiver,
+                filter
+            );
+        }
+    }
+
+    @Override
+    protected void handleOnDestroy() {
+        if (appChangeReceiver != null) {
+            getContext().unregisterReceiver(appChangeReceiver);
+            appChangeReceiver = null;
+        }
+
+        super.handleOnDestroy();
+    }
 
     @PluginMethod
     public void getInstalledApps(PluginCall call) {

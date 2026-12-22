@@ -348,11 +348,11 @@
 }
 
 /* Home screen widget grid */
-.home-grid-container {
+/* .home-grid-container {
   width: 100%;
   min-width: 0;
   position: relative;
-}
+} */
 
 .home-grid-container .react-grid-item {
   min-width: 0;
@@ -429,8 +429,9 @@
   min-width: 0;
   min-height: 0;
   flex: 1;
-  overflow: hidden;
+  overflow: visible;
 }
+
 .home-grid-container .react-grid-placeholder {
   background: transparent !important;
   border: none !important;
@@ -484,6 +485,48 @@
   border-radius: 18px;
   overflow: hidden;
 }
+
+.kids-settings-button {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 11px 17px;
+  border: 1px solid rgba(196, 181, 253, 0.22);
+  border-radius: 16px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(139, 92, 246, 0.22),
+    rgba(76, 29, 149, 0.16)
+  );
+
+  color: #ddd6fe;
+  font-size: 14px;
+  font-weight: 600;
+
+  backdrop-filter: blur(16px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.kids-settings-button:hover {
+  background: rgba(139, 92, 246, 0.32);
+  border-color: rgba(196, 181, 253, 0.45);
+  transform: translateY(-2px);
+}
+
+.kids-settings-button:active {
+  transform: scale(0.96);
+}
+
 
 @keyframes home-camera-enter {
   from {

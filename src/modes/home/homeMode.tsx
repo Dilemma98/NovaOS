@@ -1,5 +1,6 @@
 import { memo, useEffect, useState } from "react";
 import { useContainerWidth } from "react-grid-layout";
+import { Baby } from "lucide-react";
 
 import {
   getHomeWidgetLayout,
@@ -73,6 +74,13 @@ const colorOptions: { value: WidgetColor; label: string }[] = [
 
 function HomeMode({ isActive }: HomeModeProps) {
   const { width, containerRef, mounted } = useContainerWidth();
+  const [stableWidth, setStableWidth] = useState(0);
+
+  useEffect(() => {
+    if (width > 0) {
+      setStableWidth(width);
+    }
+  }, [width]);
 
   const [layout, setLayout] = useState<HomeWidgetPosition[]>([]);
   const [layoutLoaded, setLayoutLoaded] = useState(false);
@@ -240,9 +248,9 @@ function HomeMode({ isActive }: HomeModeProps) {
   return (
     <section className="home-mode">
       <div className="home-grid-container" ref={containerRef}>
-        {mounted && layoutLoaded && favoritesLoaded && (
+        {mounted && stableWidth > 0 && layoutLoaded && favoritesLoaded && (
           <HomeWidgets
-            width={width}
+            width={stableWidth}
             layout={layout}
             favoriteApps={favoriteApps}
             homeCameras={homeCameras}

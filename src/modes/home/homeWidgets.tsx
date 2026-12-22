@@ -1,5 +1,6 @@
 import ReactGridLayout from "react-grid-layout";
 import { noCompactor } from "react-grid-layout/core";
+import { useEffect } from "react";
 
 import type { HomeWidgetPosition } from "../../services/homeWidgetLayout";
 import type { InstalledApp } from "../../services/appLauncher";
@@ -60,6 +61,9 @@ function HomeWidgets({
   onEditApp,
   onOpenCamera,
 }: HomeWidgetsProps) {
+  useEffect(() => {
+  console.log("[NOVAOS GRID DEBUG] Width:", width);
+}, [width]);
   const layoutBottom = Math.max(15, ...layout.map((item) => item.y + item.h));
 
   const favoriteAppsBottom = Math.max(

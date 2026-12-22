@@ -1,0 +1,106 @@
+
+/* ===== Kids App Icons ===== */
+
+.kids-icon-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  width: 120px;
+  padding: 8px;
+
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  transition: transform 0.2s ease;
+}
+
+/* Press animation */
+.kids-icon-card:active {
+  transform: scale(0.92);
+}
+
+/* Icon background */
+.kids-icon-surface {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100px;
+  height: 100px;
+
+  border-radius: 30px;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #f3e8ff
+  );
+
+  box-shadow:
+    0 8px 0 rgba(120, 80, 180, 0.15),
+    0 12px 20px rgba(0, 0, 0, 0.12);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Icon symbol */
+.kids-icon-symbol {
+  color: #ffffff;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.15));
+}
+
+/* App name */
+.kids-icon-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+
+  text-align: center;
+  max-width: 120px;
+
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* App specific colors */
+
+.kids-icon-card:nth-child(4) .kids-icon-surface {
+  background: linear-gradient(145deg, #f27c7c, #df2828);
+}
+
+.kids-icon-card:nth-child(5) .kids-icon-surface {
+  background: linear-gradient(145deg, #90deff, #4b9fff);
+}
+
+.kids-icon-card:nth-child(1) .kids-icon-surface {
+  background: linear-gradient(145deg, #b69cff, #8764ef);
+}
+
+.kids-icon-card:nth-child(2) .kids-icon-surface {
+  background: linear-gradient(145deg, #ffe58a, #ffbd42);
+}
+
+.kids-icon-card:nth-child(3) .kids-icon-surface {
+  background: linear-gradient(145deg, #6aeda7, #12830a);
+}
+
+/* Tablet friendly */
+@media (min-width: 768px) {
+  .kids-icon-card {
+    width: 140px;
+  }
+
+  .kids-icon-surface {
+    width: 140px;
+    height: 140px;
+    border-radius: 34px;
+  }
+
+  .kids-icon-name {
+    font-size: 17px;
+  }
+}

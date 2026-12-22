@@ -2,16 +2,17 @@ import { memo, useEffect, useState } from "react";
 import {
   Camera,
   Plus,
-  Settings,
   X,
   Save,
   Pencil,
   Check,
   House,
+  Trash2,
 } from "lucide-react";
 import {
   getCameras,
   saveCamera,
+  deleteCamera,
   getHomeWidgetCameras,
   saveHomeWidgetCameras,
   type HomeWatchCamera,
@@ -21,17 +22,15 @@ import CameraOverlay from "./cameraOverlay";
 
 import "./homeWatch.css";
 
-type HomeWatchProps = {
-  onClose: () => void;
-};
+const ADDRESS_PREFIX = "http://";
 
-function HomeWatch({ onClose }: HomeWatchProps) {
+function HomeWatch() {
   const [cameras, setCameras] = useState<HomeWatchCamera[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   const [isAddingCamera, setIsAddingCamera] = useState(false);
   const [cameraName, setCameraName] = useState("");
-  const [cameraAddress, setCameraAddress] = useState("");
+  const [cameraAddress, setCameraAddress] = useState(ADDRESS_PREFIX);
   const [isSaving, setIsSaving] = useState(false);
   const [editingCameraId, setEditingCameraId] = useState<string | null>(null);
   const [editedCameraName, setEditedCameraName] = useState("");
@@ -39,6 +38,9 @@ function HomeWatch({ onClose }: HomeWatchProps) {
     null,
   );
   const [homeWidgetCameras, setHomeWidgetCameras] = useState<string[]>([]);
+  const [cameraToDelete, setCameraToDelete] = useState<HomeWatchCamera | null>(
+    null,
+  );
 
   useEffect(() => {
     const loadCameras = async () => {
@@ -62,7 +64,7 @@ function HomeWatch({ onClose }: HomeWatchProps) {
     const name = cameraName.trim();
     const address = cameraAddress.trim();
 
-    if (!name || !address) {
+    if (!name || !address || address === ADDRESS_PREFIX) {
       return;
     }
 
@@ -120,6 +122,29 @@ function HomeWatch({ onClose }: HomeWatchProps) {
     }
   };
 
+  const handleDeleteCamera = async (camera: HomeWatchCamera) => {
+    setCameraToDelete(camera);
+
+    try {
+      await deleteCamera(camera.id);
+
+      const updatedWidgets = homeWidgetCameras.filter((id) => id !== camera.id);
+      await saveHomeWidgetCameras(updatedWidgets);
+
+      setHomeWidgetCameras(updatedWidgets);
+      setCameras((current) => current.filter((item) => item.id !== camera.id));
+    } catch (error) {
+      console.error("Could not delete camera:", error);
+    }
+  };
+
+  const confirmDeleteCamera = async () => {
+    if (!cameraToDelete) return;
+
+    await handleDeleteCamera(cameraToDelete);
+    setCameraToDelete(null);
+  };
+
   const handleToggleHomeWidget = async (cameraId: string) => {
     const isSelected = homeWidgetCameras.includes(cameraId);
 
@@ -144,7 +169,7 @@ function HomeWatch({ onClose }: HomeWatchProps) {
           <p>Övervakning av ditt hem</p>
         </div>
 
-        <div className="home-watch-header-actions">
+        {/* <div className="home-watch-header-actions">
           <button
             className="home-watch-settings"
             type="button"
@@ -161,7 +186,7 @@ function HomeWatch({ onClose }: HomeWatchProps) {
           >
             <X size={22} />
           </button>
-        </div>
+        </div> */}
       </header>
 
       <div className="home-watch-overview">
@@ -188,42 +213,65 @@ function HomeWatch({ onClose }: HomeWatchProps) {
         </div>
 
         {isAddingCamera && (
-          <div className="home-watch-form">
-            <h3>Lägg till kamera</h3>
+          <div className="home-watch-modal-backdrop">
+            <div
+              className="home-watch-form-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="add-camera-title"
+            >
+              <div className="home-watch-form-icon">
+                <Camera size={24} />
+              </div>
 
-            <label htmlFor="camera-name">Kamerans namn</label>
-            <input
-              id="camera-name"
-              type="text"
-              placeholder="Exempelvis Vardagsrum"
-              value={cameraName}
-              onChange={(event) => setCameraName(event.target.value)}
-            />
+              <h2 id="add-camera-title">Lägg till kamera</h2>
+              <p className="home-watch-form-description">
+                Anslut en kamera till ditt HomeWatch.
+              </p>
 
-            <label htmlFor="camera-address">Kamerans adress</label>
-            <input
-              id="camera-address"
-              type="url"
-              placeholder="http://192.168.1.71:8080"
-              value={cameraAddress}
-              onChange={(event) => setCameraAddress(event.target.value)}
-            />
+              <div className="home-watch-form">
+                <label htmlFor="camera-name">Kamerans namn</label>
+                <input
+                  id="camera-name"
+                  type="text"
+                  placeholder="Exempelvis Vardagsrum"
+                  value={cameraName}
+                  onChange={(event) => setCameraName(event.target.value)}
+                />
 
-            <div className="home-watch-form-actions">
-              <button type="button" onClick={() => setIsAddingCamera(false)}>
-                Avbryt
-              </button>
+                <label htmlFor="camera-address">Kamerans adress</label>
+                <input
+                  id="camera-address"
+                  type="url"
+                  placeholder="http://192.168.1.71:8080"
+                  value={cameraAddress}
+                  onChange={(event) => setCameraAddress(event.target.value)}
+                />
+              </div>
 
-              <button
-                type="button"
-                onClick={handleSaveCamera}
-                disabled={
-                  isSaving || !cameraName.trim() || !cameraAddress.trim()
-                }
-              >
-                <Save size={17} />
-                {isSaving ? "Sparar..." : "Spara kamera"}
-              </button>
+              <div className="home-watch-form-actions">
+                <button
+                  type="button"
+                  disabled={isSaving}
+                  onClick={() => setIsAddingCamera(false)}
+                >
+                  Avbryt
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => void handleSaveCamera()}
+                  disabled={
+                    isSaving ||
+                    !cameraName.trim() ||
+                    !cameraAddress.trim() ||
+                    cameraAddress.trim() === ADDRESS_PREFIX
+                  }
+                >
+                  <Save size={17} />
+                  {isSaving ? "Sparar..." : "Spara kamera"}
+                </button>
+              </div>
             </div>
           </div>
         )}
@@ -234,9 +282,12 @@ function HomeWatch({ onClose }: HomeWatchProps) {
           </div>
         ) : cameras.length === 0 ? (
           <div className="home-watch-empty">
-            <div className="home-watch-empty-icon">
+            <button
+              className="home-watch-empty-icon"
+              onClick={() => setIsAddingCamera(true)}
+            >
               <Camera size={34} strokeWidth={1.5} />
-            </div>
+            </button>
             <h3>Inga kameror anslutna</h3>
             <p>Lägg till din första kamera för att börja övervaka ditt hem.</p>
           </div>
@@ -286,20 +337,35 @@ function HomeWatch({ onClose }: HomeWatchProps) {
                       </button>
                     </div>
                   ) : (
-                    <div className="home-watch-camera-name">
-                      <h3>{camera.name}</h3>
-
-                      <button
-                        type="button"
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          setEditingCameraId(camera.id);
-                          setEditedCameraName(camera.name);
-                        }}
-                        aria-label="Ändra kamerans namn"
-                      >
-                        <Pencil size={15} />
-                      </button>
+                    <div className="home-watch-camera-header">
+                      <div className="home-watch-camera-name">
+                        <h3>{camera.name}</h3>
+                      </div>
+                      <div className="home-watch-camera-actions">
+                        <button
+                          type="button"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            setEditingCameraId(camera.id);
+                            setEditedCameraName(camera.name);
+                          }}
+                          aria-label="Ändra kamerans namn"
+                          className="home-watch-widget-toggle"
+                        >
+                          <Pencil size={15} />
+                        </button>
+                        <button
+                          type="button"
+                          className="home-watch-widget-toggle"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            void handleDeleteCamera(camera);
+                          }}
+                          aria-label={`Ta bort ${camera.name}`}
+                        >
+                          <Trash2 size={18} />
+                        </button>
+                      </div>
                     </div>
                   )}
 
@@ -341,6 +407,45 @@ function HomeWatch({ onClose }: HomeWatchProps) {
           camera={selectedCamera}
           onClose={() => setSelectedCamera(null)}
         />
+      )}
+
+      {cameraToDelete && (
+        <div className="home-watch-modal-backdrop">
+          <div
+            className="home-watch-delete-modal"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="delete-camera-title"
+            aria-describedby="delete-camera-description"
+          >
+            <div className="home-watch-delete-icon">
+              <Trash2 size={24} />
+            </div>
+
+            <h2 id="delete-camera-title">Ta bort kamera?</h2>
+
+            <p id="delete-camera-description">
+              Är du säker på att du vill ta bort{" "}
+              <strong>{cameraToDelete.name}</strong>? Den här åtgärden går inte
+              att ångra.
+            </p>
+
+            <div className="home-watch-delete-actions">
+              <button type="button" onClick={() => setCameraToDelete(null)}>
+                Avbryt
+              </button>
+
+              <button
+                type="button"
+                className="danger"
+                onClick={() => void confirmDeleteCamera()}
+              >
+                <Trash2 size={15} />
+                Ta bort
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </section>
   );

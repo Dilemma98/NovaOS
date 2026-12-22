@@ -5,6 +5,7 @@ import android.os.Bundle;
 import com.getcapacitor.BridgeActivity;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
+import android.util.Log;
 
 public class MainActivity extends BridgeActivity {
 
@@ -14,6 +15,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(WifiScannerPlugin.class);
 
         super.onCreate(savedInstanceState);
+        Log.i("NOVAOS_LIFECYCLE", "MainActivity onCreate called");
 
         hideSystemBars();
     }
@@ -35,9 +37,22 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
+        Log.i("NOVAOS_LIFECYCLE", "Window focus changed: " + hasFocus);
 
         if (hasFocus) {
             hideSystemBars();
         }
     }
+
+    @Override
+public void onPause() {
+    super.onPause();
+    Log.i("NOVAOS_LIFECYCLE", "MainActivity onPause");
+}
+
+@Override
+public void onResume() {
+    super.onResume();
+    Log.i("NOVAOS_LIFECYCLE", "MainActivity onResume");
+}
 }

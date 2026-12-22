@@ -1,23 +1,21 @@
 
 .mode-menu {
   position: fixed;
-  left: 0;
-  top: 1.2em;
-  bottom: 0;
-  width: 6em;
+  right: 1.5em;
+  bottom: 1.5em;
+  width: 4em;
 
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
 
-  padding: 1em 0;
-
+  padding: 0;
   background: transparent;
-  /* background: rgba(38, 32, 48, 0.72); */
   border: none;
-  height: 30vh;
+
+  z-index: 20;
 }
+
 .mode-menu button {
   display: flex;
   align-items: center;
@@ -52,6 +50,7 @@
   border-color: rgba(145, 101, 184, 0.35);
   box-shadow: none;
 }
+
 .settings-button {
   position: fixed;
   left: 0;
@@ -80,4 +79,3 @@
 .settings-button:hover {
   color: #f5f2f8;
 }
-

@@ -2,41 +2,20 @@
 .tablet-mode {
   display: flex;
   flex-direction: column;
-  gap: 48px;
   width: 100%;
   min-height: 100%;
   box-sizing: border-box;
-  padding-top: 3em;
-}
-
-/* Tablet heading */
-.tablet-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.tablet-heading h1 {
-  margin: 0;
-  color: #f5f2f8;
-  font-size: 34px;
-  font-weight: 400;
-  letter-spacing: -1px;
-}
-
-.tablet-heading p {
-  margin: 9px 0 0;
-  color: #9c91a5;
-  font-size: 14px;
+  padding: 3em 2.5em 2em;
 }
 
 /* App library grid */
 .app-library {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-  column-gap: 28px;
-  row-gap: 45px;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  column-gap: 24px;
+  row-gap: 42px;
   align-items: start;
+  justify-items: center;
   width: 100%;
 
   position: relative;
@@ -47,17 +26,42 @@
     transform 350ms ease;
 }
 
-/* App library launch transition */
+/* App launch transition */
 .app-library.launching {
   opacity: 0;
   filter: blur(12px);
-  transform: scale(0.94);
+  transform: scale(0.96);
   pointer-events: none;
+}
+
+/* App hover */
+.app-icon-card {
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease;
+}
+
+.app-icon-card:active {
+  transform: scale(0.93);
 }
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .app-library {
+  .app-library,
+  .app-icon-card {
     transition-duration: 150ms;
+  }
+}
+
+/* Smaller screens */
+@media (max-width: 700px) {
+  .tablet-mode {
+    padding: 2em 1em;
+  }
+
+  .app-library {
+    grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+    column-gap: 12px;
+    row-gap: 32px;
   }
 }

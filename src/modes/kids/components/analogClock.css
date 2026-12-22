@@ -1,0 +1,52 @@
+.kidsClock {
+  width: 30vmin;
+  height: 30vmin;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.clock__face {
+  fill: #fdfdfb;
+  stroke: #1d3557;
+  stroke-width: 6;
+}
+
+.clock__tick {
+  stroke: #1d3557;
+  stroke-width: 1;
+}
+
+.clock__tick--hour {
+  stroke-width: 3;
+}
+
+.clock__number {
+  fill: #1d3557;
+  font: 700 15px system-ui, sans-serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.clock__hand {
+  stroke-linecap: round;
+}
+
+.clock__hand--hour {
+  stroke: #1d3557;
+  stroke-width: 7;
+}
+
+.clock__hand--minute {
+  stroke: #457b9d;
+  stroke-width: 5;
+}
+
+.clock__hand--second {
+  stroke: #e63946;
+  stroke-width: 2;
+}
+
+.clock__pin {
+  fill: #e63946;
+}

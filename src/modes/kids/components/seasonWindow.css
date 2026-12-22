@@ -1,0 +1,155 @@
+.window {
+  --sky: #8fd3f4;
+  --ground: #6fbf59;
+  --crown: #3f9b4b;
+  position: relative;
+  width: 240px;
+  height: 240px;
+  overflow: hidden;
+  border-radius: 120px 120px 18px 18px;
+  background: var(--sky);
+  opacity: 0.6;
+  margin-top: 2em;
+}
+
+.window--winter { --ground: #f4f8fc; --crown: #dfeaf2; }
+.window--spring { --ground: #8ccf68; --crown: #f4a9c4; }
+.window--autumn { --ground: #b9984a; --crown: #e0762f; }
+
+.window--cloudy,
+.window--rain,
+.window--snow,
+.window--fog { --sky: #a9bccb; }
+.window--thunder { --sky: #6b7488; }
+.window--night { --sky: #1f2a52; }
+
+.window > * { position: absolute; }
+
+.window__orb {
+  top: 36px;
+  right: 46px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #ffd84d;
+  box-shadow: 0 0 24px #ffd84d;
+  animation: glow 8s ease-in-out infinite;
+}
+.window--night .window__orb {
+  background: transparent;
+  box-shadow: -12px 8px 0 0 #f6f1c9;
+}
+.window--cloudy .window__orb,
+.window--rain .window__orb,
+.window--snow .window__orb,
+.window--fog .window__orb,
+.window--thunder .window__orb { display: none; }
+
+.window__cloud {
+  display: none;
+  width: 80px;
+  height: 28px;
+  border-radius: 20px;
+  background: #fff;
+  animation: drift 60s linear infinite;
+}
+.window__cloud::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: -18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: inherit;
+}
+.window__cloud--1 { top: 55px; }
+.window__cloud--2 { top: 105px; animation-delay: -30s; }
+.window:not(.window--clear) .window__cloud { display: block; }
+.window--rain .window__cloud,
+.window--thunder .window__cloud { background: #dbe2ea; }
+
+.window--fog::after {
+  content: "";
+  position: absolute;
+  inset: 80px 0 0;
+  background: linear-gradient(transparent, #e8edf1cc 40%, #e8edf1aa);
+}
+
+.window__ground {
+  left: -20%;
+  bottom: -45px;
+  width: 140%;
+  height: 100px;
+  border-radius: 50%;
+  background: var(--ground);
+}
+
+.window__tree {
+  left: 45px;
+  bottom: 42px;
+  width: 14px;
+  height: 55px;
+  background: #7a5236;
+}
+.window__crown {
+  position: absolute;
+  left: -30px;
+  bottom: 36px;
+  width: 74px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--crown);
+}
+
+.window__rain,
+.window__snow {
+  top: -12px;
+  animation: fall linear infinite;
+}
+.window__rain {
+  width: 3px;
+  height: 12px;
+  border-radius: 2px;
+  background: #3f7fd0;
+  animation-duration: 4s;
+}
+.window__snow {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  animation-duration: 10s;
+}
+
+.window--thunder { animation: flash 12s infinite; }
+
+.window .window__frame {
+  inset: 0;
+  z-index: 1;
+  border: 10px solid #fff5e1;
+  border-radius: inherit;
+  background:
+    linear-gradient(#fff5e1 0 0) center / 6px 100% no-repeat,
+    linear-gradient(#fff5e1 0 0) center / 100% 6px no-repeat;
+}
+
+@keyframes fall {
+  to { transform: translate(-10px, 260px); }
+}
+@keyframes drift {
+  from { left: -90px; }
+  to { left: 260px; }
+}
+@keyframes glow {
+  50% { transform: scale(1.08); }
+}
+@keyframes flash {
+  92%, 96% { filter: brightness(1); }
+  94% { filter: brightness(1.5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window,
+  .window * { animation-play-state: paused !important; }
+}

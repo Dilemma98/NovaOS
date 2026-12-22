@@ -31,8 +31,8 @@ import {
   Pencil,
   type LucideIcon,
 } from "lucide-react";
-import WidgetDragHandle from "./widgetDragHandle";
 
+import WidgetDragHandle from "./widgetDragHandle";
 import { useRef } from "react";
 
 import type { InstalledApp } from "../../services/appLauncher";
@@ -51,6 +51,7 @@ type HomeAppWidgetProps = {
   onEdit: () => void;
 };
 
+// Custom icons for apps without an Android icon.
 const appIcons: Record<string, LucideIcon> = {
   "com.android.chrome": Globe,
   "com.android.settings": Settings,
@@ -166,27 +167,39 @@ function HomeAppWidget({
     pointerMoved.current = false;
   };
 
-return (
-  <div className="home-app-widget-wrapper">
-    <WidgetDragHandle />
+  return (
+    <div className="home-app-widget-wrapper">
+      <WidgetDragHandle />
 
-    <button
-      type="button"
-      className={`home-app-widget widget-${size} widget-color-${color}`}
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerUp}
-      onPointerCancel={handlePointerCancel}
-      onContextMenu={(event) => {
-        event.preventDefault();
-        onEdit();
-      }}
-    >
-      <Icon className="home-widget-icon" strokeWidth={1.6} />
-      <span className="home-widget-name">{app.name}</span>
-    </button>
-  </div>
-);
+      <button
+        type="button"
+        className={`home-app-widget widget-${size} widget-color-${color}`}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerCancel}
+        onContextMenu={(event) => {
+          event.preventDefault();
+          onEdit();
+        }}
+      >
+        {app.icon ? (
+          <img
+            src={`data:image/png;base64,${app.icon}`}
+            alt=""
+            className="home-widget-icon home-widget-icon-image"
+          />
+        ) : (
+          <Icon
+            className="home-widget-icon"
+            strokeWidth={1.6}
+          />
+        )}
+
+        <span className="home-widget-name">{app.name}</span>
+      </button>
+    </div>
+  );
 }
 
 export default HomeAppWidget;

@@ -6,7 +6,7 @@ import type { NativeApp } from './nativeApps'
 export type NovaApp = {
   id: string
   name: string
-  icon?: NativeApp['icon']
+  icon?: NativeApp['icon'] | string
   type: 'android' | 'native'
   packageName?: string
 }
@@ -16,6 +16,7 @@ export function mapAndroidApp(app: InstalledApp): NovaApp {
   return {
     id: app.packageName,
     name: app.name,
+    icon: `data:image/png;base64,${app.icon}`,
     type: 'android',
     packageName: app.packageName
   }

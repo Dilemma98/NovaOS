@@ -1,6 +1,7 @@
 
 .home-watch-live-overlay {
   position: fixed;
+  isolation: isolate;
   inset: 0;
   z-index: 1000;
   display: flex;
@@ -10,6 +11,7 @@
   box-sizing: border-box;
   background: #17151b;
   animation: home-watch-enter 250ms ease;
+  z-index: 99999;
 }
 
 .home-watch-live-header {

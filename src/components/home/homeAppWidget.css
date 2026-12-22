@@ -42,6 +42,26 @@ text-align: center;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
+.home-widget-icon-image {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  display: block;
+}
+.widget-small .home-widget-icon-image {
+  width: 48px;
+  height: 48px;
+}
+
+.widget-medium .home-widget-icon-image {
+  width: 72px;
+  height: 72px;
+}
+
+.widget-large .home-widget-icon-image {
+  width: 96px;
+  height: 96px;
+}
 
 /* Soft glass reflection */
 .home-app-widget::before {
@@ -89,8 +109,8 @@ text-align: center;
 .home-widget-icon {
   position: relative;
   z-index: 1;
-  width: 42px;
-  height: 42px;
+  /* width: 42px;
+  height: 42px; */
   flex-shrink: 0;
 }
 

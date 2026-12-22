@@ -1,0 +1,38 @@
+.kids-header{
+    display: flex;
+    justify-content: space-between;
+    width: 80%;
+    margin: 2em auto;
+}
+.kids-content{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    margin-top: 10%;
+}
+
+/* ===== Kids Parent Button ===== */
+.kids-parent-button {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.55);
+    opacity: 0.35;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.kids-parent-button:active {
+    opacity: 0.8;
+    transform: scale(0.92);
+}

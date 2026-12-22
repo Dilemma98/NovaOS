@@ -1,0 +1,103 @@
+
+/* ===== Kids Parent Gate ===== */
+
+.kids-parent-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 10, 30, 0.8);
+  backdrop-filter: blur(14px);
+}
+
+.kids-parent-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 380px;
+  padding: 40px 30px;
+  border-radius: 30px;
+  background: linear-gradient(145deg, #ffffff, #f3eaff);
+  color: #49346b;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.kids-parent-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: #e9ddf8;
+  color: #49346b;
+  cursor: pointer;
+}
+
+.kids-parent-card h2 {
+  margin: 18px 0 8px;
+  font-size: 24px;
+}
+
+.kids-parent-card > p {
+  margin: 0 0 24px;
+  color: #78688e;
+}
+
+.kids-parent-card form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 14px;
+}
+
+.kids-parent-card input {
+  width: 100%;
+  padding: 16px;
+  border: 2px solid #d8c6f0;
+  border-radius: 16px;
+  background: #fff;
+  color: #49346b;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 12px;
+  text-align: center;
+  outline: none;
+}
+
+.kids-parent-card input:focus {
+  border-color: #a77be8;
+}
+
+.kids-parent-card form button {
+  padding: 15px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #a77be8, #8055c9);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.kids-parent-card form button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.kids-parent-error {
+  margin: 0;
+  color: #d04465;
+  font-size: 14px;
+  font-weight: 600;
+}
