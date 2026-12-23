@@ -1,4 +1,3 @@
-
 package com.novaos.launcher;
 
 import android.os.Bundle;
@@ -13,6 +12,9 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(AppLauncherPlugin.class);
         registerPlugin(WifiScannerPlugin.class);
+        registerPlugin(NotificationPlugin.class);
+        registerPlugin(BrightnessPlugin.class);
+        registerPlugin(VolumePlugin.class);
 
         super.onCreate(savedInstanceState);
         Log.i("NOVAOS_LIFECYCLE", "MainActivity onCreate called");
@@ -45,14 +47,14 @@ public class MainActivity extends BridgeActivity {
     }
 
     @Override
-public void onPause() {
-    super.onPause();
-    Log.i("NOVAOS_LIFECYCLE", "MainActivity onPause");
-}
+    public void onPause() {
+        super.onPause();
+        Log.i("NOVAOS_LIFECYCLE", "MainActivity onPause");
+    }
 
-@Override
-public void onResume() {
-    super.onResume();
-    Log.i("NOVAOS_LIFECYCLE", "MainActivity onResume");
-}
+    @Override
+    public void onResume() {
+        super.onResume();
+        Log.i("NOVAOS_LIFECYCLE", "MainActivity onResume");
+    }
 }

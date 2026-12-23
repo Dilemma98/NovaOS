@@ -6,6 +6,16 @@
   font-family: Arial, sans-serif;
 }
 
+.notification-swipe-area {
+  position: fixed;
+  top: 32px;
+  left: 0;
+  right: 0;
+  height: 45px;
+  z-index: 50;
+  touch-action: pan-x;
+}
+
 .app-content {
   padding-top: 0px;
 }
@@ -26,7 +36,8 @@
   padding: 25px 30px 20px 14px;
   overflow: hidden;
 }
-.mode-content > div {
+
+.mode-content>div {
   animation: modeEnter 220ms ease-out;
 }
 
@@ -43,7 +54,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mode-content > div {
+  .mode-content>div {
     animation: none;
   }
 }

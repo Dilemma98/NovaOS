@@ -20,7 +20,7 @@ const config: CapacitorConfig = {
   webDir: 'dist',
   server: {
     // url: 'http://192.168.1.80:5173',
-    url: 'http://192.168.32.12:5173',
+    url: 'http://192.168.32.8:5173',
     cleartext: true,
   },
 };

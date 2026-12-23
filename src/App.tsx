@@ -3,6 +3,8 @@ import type { TouchEvent } from "react";
 import { App as CapacitorApp } from "@capacitor/app";
 import { goBack, type Mode } from "./services/navigation";
 
+import ControlCenter from "./components/layout/controlCenter/controlCenter";
+
 import ModeMenu from "./components/layout/modeMenu";
 import HomeMode from "./modes/home/homeMode";
 import TabletMode from "./modes/tablet/tabletMode";
@@ -27,6 +29,31 @@ function App() {
   );
   const [showParentGate, setShowParentGate] = useState(false);
   const [showKidsSettings, setShowKidsSettings] = useState(false);
+  const [showControlCenter, setShowControlCenter] = useState(false);
+  const panelTouchStart = useRef<number | null>(null);
+
+  const handlePanelTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    const touch = event.changedTouches[0];
+
+    if (touch) {
+      panelTouchStart.current = touch.clientY;
+    }
+  };
+
+  const handlePanelTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    if (panelTouchStart.current === null) return;
+
+    const touch = event.changedTouches[0];
+
+    if (!touch) return;
+
+    const distance = touch.clientY - panelTouchStart.current;
+    panelTouchStart.current = null;
+
+    if (distance > 60) {
+      setShowControlCenter(true);
+    }
+  };
 
   const touchStart = useRef<{ x: number; y: number } | null>(null);
 
@@ -222,6 +249,17 @@ function App() {
       {showKidsSettings && (
         <KidsSettings onClose={() => setShowKidsSettings(false)} />
       )}
+      <div
+  className="notification-swipe-area"
+  onTouchStart={handlePanelTouchStart}
+  onTouchEnd={handlePanelTouchEnd}
+/>
+
+{showControlCenter && (
+  <ControlCenter
+    onClose={() => setShowControlCenter(false)}
+  />
+)}
     </main>
   );
 }

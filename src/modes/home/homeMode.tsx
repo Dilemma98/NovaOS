@@ -1,6 +1,5 @@
 import { memo, useEffect, useState } from "react";
 import { useContainerWidth } from "react-grid-layout";
-import { Baby } from "lucide-react";
 
 import {
   getHomeWidgetLayout,
